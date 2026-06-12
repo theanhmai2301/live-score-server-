@@ -1,0 +1,28 @@
+{
+  "name": "live-score-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Provider-agnostic football data backend (Sofascore/FotMob/Flashscore-equivalent) normalized through an Internal Data Model.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "probe": "tsx scripts/probe-providers.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^9.0.1",
+    "dotenv": "^16.4.5",
+    "fastify": "^4.28.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "autocannon": "^8.0.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.4"
+  }
+}

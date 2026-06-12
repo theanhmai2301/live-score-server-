@@ -1,0 +1,23 @@
+# Render.com Blueprint — deploy this backend as a free web service.
+# Render reads this automatically when you create a "Blueprint" from the repo.
+# Secrets (API keys) use `sync: false` so they are NEVER committed — you type
+# them once in the Render dashboard.
+services:
+  - type: web
+    name: live-score-server
+    runtime: node
+    plan: free
+    region: singapore           # closest free region to Vietnam
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: APIFOOTBALL_KEY     # api-sports.io v3 (live/recent)
+        sync: false
+      - key: FLASHSCORE_KEY      # sportdb.dev (historical lineups/stats)
+        sync: false
+      - key: FOOTBALLDATA_KEY    # football-data.org v4 (standings/metadata)
+        sync: false

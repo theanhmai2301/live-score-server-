@@ -1,0 +1,8 @@
+{
+  // VS Code đang giữ PATH cũ (mở trước khi cài Node). Dòng này ép MỌI terminal
+  // tích hợp của workspace này có sẵn Node trên PATH — mở terminal MỚI là dùng được
+  // ngay, không cần khởi động lại VS Code.
+  "terminal.integrated.env.windows": {
+    "PATH": "C:\\Program Files\\nodejs;${env:PATH}"
+  }
+}
